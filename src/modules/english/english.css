@@ -1,0 +1,651 @@
+/* 英文打字区（计划书 §6.1、§10）：等宽字体便于逐字符对齐，错误字符 #D64545 */
+:root {
+  --font-typing-mono:
+    "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono",
+    "Liberation Mono", monospace;
+  --typing-correct: #6f8f80;
+  --typing-error-bg: rgba(214, 69, 69, 0.14);
+  --typing-current-bg: #dbe9e1;
+}
+
+/* 二级页面入口 */
+.english-entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.english-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.english-entry:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.english-entry h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+}
+
+.english-entry p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.english-entry-stat {
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.english-history-link {
+  margin-top: 1.25rem;
+}
+
+.english-history-link a {
+  color: var(--color-primary);
+}
+
+/* 设置页 */
+.typing-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .typing-setup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.typing-setup-main {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.typing-setup-input {
+  min-height: 220px;
+  resize: vertical;
+  font-family: var(--font-typing-mono);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.typing-setup-meta {
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+}
+
+.preset-check-ok {
+  color: var(--color-success);
+  margin: 0 0 0.75rem;
+}
+
+.preset-issues {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.preset-issue {
+  background: #fff7ea;
+  border: 1px solid #ecd3a6;
+  color: #7a4a12;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  line-height: 1.55;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+}
+
+.preset-issue-blocking {
+  background: #fdeeee;
+  border-color: #efc1c1;
+  color: var(--color-error);
+}
+
+.preset-issue-samples {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.preset-issue-samples code {
+  font-family: var(--font-typing-mono);
+  background: #fff;
+  border: 1px solid #ecd3a6;
+  border-radius: 6px;
+  padding: 0 0.4rem;
+}
+
+.typing-setup-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.92rem;
+}
+
+.typing-setup-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.typing-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.preset-library {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.preset-library-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+
+.preset-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.preset-item {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  background: #fcfbf8;
+}
+
+.preset-item.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.preset-item.is-deleted {
+  opacity: 0.8;
+}
+
+.preset-use {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.preset-use strong,
+.preset-use span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preset-use span {
+  font-size: 0.82rem;
+}
+
+.preset-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+}
+
+.preset-item-actions .btn {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+}
+
+.preset-deleted {
+  margin-top: 1rem;
+}
+
+.preset-deleted-toggle {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  color: var(--color-muted);
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+/* 测试页：上下两等分（§6.1.2） */
+.typing-test {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: calc(100vh - 9.5rem);
+  min-height: 420px;
+}
+
+.typing-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  font-size: 0.92rem;
+}
+
+.typing-status-item strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+}
+
+.typing-status-hint {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.typing-pane {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.typing-pane-input {
+  cursor: text;
+}
+
+.typing-pane-input.is-focused {
+  border-color: var(--color-primary);
+}
+
+.typing-pane-target {
+  background: #fcfbf8;
+}
+
+.typing-pane-label {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  padding: 0.5rem 1rem 0;
+}
+
+.typing-capture,
+.typing-target-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.5rem 1rem 1rem;
+  outline: none;
+}
+
+.typing-text {
+  font-family: var(--font-typing-mono);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: none;
+}
+
+.typing-char-correct {
+  color: var(--typing-correct);
+}
+
+.typing-char-error,
+.typing-typed-error {
+  color: var(--color-error);
+  background: var(--typing-error-bg);
+  border-radius: 2px;
+}
+
+.typing-char-current {
+  background: var(--typing-current-bg);
+  border-bottom: 2px solid var(--color-primary);
+  border-radius: 2px;
+}
+
+.typing-char-pending {
+  color: var(--color-text);
+}
+
+.typing-typed-correct {
+  color: var(--color-text);
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.3em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--color-primary);
+  animation: typing-caret-blink 1s steps(1) infinite;
+}
+
+.typing-pane-input:not(.is-focused) .typing-caret,
+.typing-caret-hidden {
+  visibility: hidden;
+}
+
+@keyframes typing-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.typing-focus-hint {
+  position: absolute;
+  inset: auto 0 0.75rem;
+  margin: 0 auto;
+  width: fit-content;
+  background: rgba(43, 43, 43, 0.75);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.typing-ime-hint {
+  margin: 0 1rem 0.75rem;
+  background: #fff7ea;
+  border: 1px solid #ecd3a6;
+  color: #7a4a12;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+/* 结果弹窗 */
+.dialog.typing-result-dialog {
+  width: min(520px, 94vw);
+}
+
+.typing-result-main {
+  text-align: center;
+  margin: 0.5rem 0 1rem;
+}
+
+.typing-result-wpm {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--color-primary);
+}
+
+.typing-result-value {
+  font-size: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.typing-result-unit {
+  font-size: 1.1rem;
+}
+
+.typing-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.typing-result-grid div {
+  background: #fcfbf8;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+}
+
+.typing-result-grid dt {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.typing-result-grid dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.typing-result-note {
+  font-size: 0.82rem;
+}
+
+/* 历史 */
+.wpm-trend {
+  margin: 0 0 1.25rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.wpm-trend svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wpm-trend figcaption {
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.wpm-trend-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.wpm-trend-axis {
+  fill: var(--color-muted);
+  font-size: 11px;
+}
+
+.wpm-trend-line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+}
+
+.wpm-trend-net {
+  fill: none;
+  stroke: #9bb5a8;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.wpm-trend-dot {
+  fill: #fff;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.typing-history-table-wrap {
+  overflow-x: auto;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.typing-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.typing-history-table th,
+.typing-history-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.typing-history-table th {
+  color: var(--color-muted);
+  font-weight: 500;
+  background: #fcfbf8;
+}
+
+.typing-history-summary {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-typing-mono);
+  font-size: 0.85rem;
+}
+
+.typing-error-text {
+  color: var(--color-error);
+}
+
+/* §6.1.9 成绩对比与错键统计 */
+.typing-result-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.typing-compare {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.typing-compare li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.typing-compare-label {
+  color: var(--color-muted);
+  min-width: 5.5em;
+}
+
+.typing-delta {
+  font-weight: 600;
+}
+
+.typing-delta-up {
+  color: var(--color-success);
+}
+
+.typing-delta-down {
+  color: var(--color-error);
+}
+
+.typing-delta-same {
+  color: var(--color-muted);
+}
+
+.typing-mistyped {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.typing-mistyped ol,
+.typing-mistyped-summary ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.typing-result-extras kbd,
+.typing-mistyped-summary kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--color-border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fbfaf6;
+  font-family: "SFMono-Regular", "Consolas", "DejaVu Sans Mono", monospace;
+  text-align: center;
+}
+
+.typing-mistyped-summary {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.typing-mistyped-summary h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.typing-mistyped-summary li {
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+}
+
+.typing-mistyped-count {
+  font-weight: 600;
+}
+
+.typing-mistyped-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+}
+
+.typing-setup-normalize {
+  margin: 0.4rem 0 0.2rem;
+}

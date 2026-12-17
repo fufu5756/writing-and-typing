@@ -1,0 +1,287 @@
+/* 全局深色。小说编辑器纸面仍用 --editor-bg / --editor-fg，不在这里改。 */
+
+:root[data-theme="dark"] {
+  --typing-current-bg: #345044;
+  --color-bg: #1c1f1d;
+  --color-primary: #8fbfab;
+  --color-primary-soft: #2a3a33;
+  --color-text: #e8e6e1;
+  --color-muted: #b7b3aa;
+  --color-card: #262a28;
+  --color-border: #3d4440;
+  --color-error: #f0a0a0;
+  --color-success: #8dcea3;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #24302b 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #2a2822 0%, transparent 50%), var(--color-bg);
+}
+
+:root[data-theme="dark"] .btn-danger,
+:root[data-theme="dark"] .icon-btn-danger:hover:not(:disabled) {
+  background: #3a2a2a;
+  border-color: #6a4545;
+}
+
+:root[data-theme="dark"] .settings-gear {
+  background: rgba(38, 42, 40, 0.9);
+}
+
+:root[data-theme="dark"] .provider-card,
+:root[data-theme="dark"] .error-boundary-detail {
+  background: #222624;
+}
+
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .ai-window textarea,
+:root[data-theme="dark"] .ai-window select,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .dialog-input,
+:root[data-theme="dark"] .color-mode-control select {
+  background: #1c1f1d;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+:root[data-theme="dark"] .ai-window {
+  background: #232725;
+}
+
+:root[data-theme="dark"] .ai-msg-user {
+  background: #2c3a34;
+}
+
+:root[data-theme="dark"] .ai-msg-assistant {
+  background: #2c2a24;
+}
+
+:root[data-theme="dark"] .ai-notice-error {
+  background: #3a2a2a;
+}
+
+:root[data-theme="dark"] .ai-notice-info {
+  background: #2c2a24;
+}
+
+:root[data-theme="dark"] .settings-warning,
+:root[data-theme="dark"] .preset-issue,
+:root[data-theme="dark"] .typing-ime-hint {
+  background: #3a3020;
+  border-color: #6d5730;
+  color: #f0d7a8;
+}
+
+:root[data-theme="dark"] .preset-issue-blocking {
+  background: #3a2a2a;
+  border-color: #6a4545;
+  color: var(--color-error);
+}
+
+:root[data-theme="dark"] .preset-issue-samples code,
+:root[data-theme="dark"] .preset-item,
+:root[data-theme="dark"] .typing-pane-target,
+:root[data-theme="dark"] .typing-result-grid div,
+:root[data-theme="dark"] .typing-history-table th,
+:root[data-theme="dark"] .typing-result-extras kbd,
+:root[data-theme="dark"] .typing-mistyped-summary kbd {
+  background: #222624;
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .wpm-trend-dot,
+:root[data-theme="dark"] .ielts-trend-dot {
+  fill: #262a28;
+}
+
+:root[data-theme="dark"] .ielts-trend-target {
+  stroke: #e0b15a;
+}
+
+:root[data-theme="dark"] .ielts-trend-target-label {
+  fill: #e0b15a;
+}
+
+:root[data-theme="dark"] .ielts-badge-busy,
+:root[data-theme="dark"] .ielts-badge-muted,
+:root[data-theme="dark"] .ielts-deleted li,
+:root[data-theme="dark"] .ielts-history-content,
+:root[data-theme="dark"] .ielts-original,
+:root[data-theme="dark"] .ielts-topic textarea,
+:root[data-theme="dark"] .ielts-body,
+:root[data-theme="dark"] .essay-compare-pick select,
+:root[data-theme="dark"] .essay-diff-text,
+:root[data-theme="dark"] .phrase-book-item {
+  background: #222624;
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .ielts-word-goal {
+  color: #e0b15a;
+}
+
+:root[data-theme="dark"] .essay-diff-text del,
+:root[data-theme="dark"] .essay-compare-legend del {
+  background: #4a2c2a;
+  color: #f0c2be;
+}
+
+:root[data-theme="dark"] .essay-diff-text ins,
+:root[data-theme="dark"] .essay-compare-legend ins {
+  background: #24382c;
+  color: #b7e0c4;
+}
+
+:root[data-theme="dark"] .workbench-header,
+:root[data-theme="dark"] .chapter-list {
+  background: rgba(38, 42, 40, 0.92);
+}
+
+:root[data-theme="dark"] .bookshelf-search,
+:root[data-theme="dark"] .editor-toolbar select,
+:root[data-theme="dark"] .info-field input,
+:root[data-theme="dark"] .info-field textarea,
+:root[data-theme="dark"] .info-card,
+:root[data-theme="dark"] .book-search-hit,
+:root[data-theme="dark"] .revision-item,
+:root[data-theme="dark"] .revision-preview pre,
+:root[data-theme="dark"] .memory-note-form select,
+:root[data-theme="dark"] .memory-note-form textarea,
+:root[data-theme="dark"] .memory-core-editor,
+:root[data-theme="dark"] .memory-search,
+:root[data-theme="dark"] .memory-pre,
+:root[data-theme="dark"] .memory-history-user,
+:root[data-theme="dark"] .book-outline-card {
+  background: #222624;
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .save-status-pending,
+:root[data-theme="dark"] .save-status-saving,
+:root[data-theme="dark"] .revision-reason,
+:root[data-theme="dark"] .memory-badge,
+:root[data-theme="dark"] .chapter-due-btn,
+:root[data-theme="dark"] .memory-badge-open,
+:root[data-theme="dark"] .memory-badge-stale,
+:root[data-theme="dark"] .memory-badge-missing {
+  background: #3a3020;
+  color: #f0d7a8;
+}
+
+:root[data-theme="dark"] .memory-quote,
+:root[data-theme="dark"] .book-search-snippet mark {
+  background: #3a3424;
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .chapter-due-title,
+:root[data-theme="dark"] .memory-target {
+  color: #e0b15a;
+}
+
+:root[data-theme="dark"] .editor-chapter-title {
+  color: rgba(232, 230, 225, 0.55);
+}
+
+:root[data-theme="dark"] .theme-swatch {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+:root[data-theme="dark"] .theme-swatch.active {
+  box-shadow: 0 0 0 2px #262a28 inset;
+}
+
+/* 横线本纸面保持浅色墨迹，避免深色模式下纸和字糊在一起 */
+:root[data-theme="dark"] .ruled-paper,
+:root[data-theme="dark"] .ruled-paper-loading {
+  color: #2c3a4a;
+}
+
+:root[data-theme="dark"] .ruled-input {
+  background: transparent;
+  color: #2c3a4a;
+}
+
+:root[data-theme="dark"] .book-outline-notes,
+:root[data-theme="dark"] .book-outline-unbound h3 {
+  color: #e0b15a;
+}
+
+:root[data-theme="dark"] .book-outline-backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* 查找替换栏：深色底，标签、输入、复选框和按钮都用浅色字 */
+:root[data-theme="dark"] .novel-editor .cm-panels {
+  background: #222624;
+  color: #f2f0ea;
+  border-color: #3d4440;
+}
+
+:root[data-theme="dark"] .novel-editor .cm-panel.cm-search,
+:root[data-theme="dark"] .novel-editor .cm-panel.cm-search label,
+:root[data-theme="dark"] .novel-editor .cm-panels button {
+  color: #f2f0ea;
+}
+
+:root[data-theme="dark"] .novel-editor .cm-textfield,
+:root[data-theme="dark"] .novel-editor .cm-panel.cm-search input[type="text"] {
+  background: #1c1f1d;
+  color: #f2f0ea;
+  border-color: #6b736e;
+}
+
+:root[data-theme="dark"] .novel-editor .cm-button,
+:root[data-theme="dark"] .novel-editor .cm-panel.cm-search button {
+  background: #2f3834;
+  background-image: none;
+  color: #f2f0ea;
+  border: 1px solid #6b736e;
+}
+
+:root[data-theme="dark"] .novel-editor .cm-panel.cm-search input[type="checkbox"] {
+  accent-color: #8fbfab;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .novel-editor .cm-panel.cm-search [name="close"] {
+  background: transparent;
+  color: #f2f0ea;
+  border: none;
+}
+
+/* 保存失败和倒计时结束：深色错误底，文字用浅色 */
+:root[data-theme="dark"] .save-status-error,
+:root[data-theme="dark"] .ielts-timer-up {
+  background: #4a2424;
+  color: #ffe8e8;
+}
+
+:root[data-theme="dark"] .ielts-timer-up .ielts-timer-value,
+:root[data-theme="dark"] .ielts-timer-up .muted,
+:root[data-theme="dark"] .ielts-timer-up .ai-msg-action {
+  color: #ffe8e8;
+}
+
+/* 深色模式下主按钮改为更深的底，白字保持可读 */
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .ai-fab,
+:root[data-theme="dark"] .cm-ask-ai button {
+  background: #245c4a;
+  color: #f7fbf8;
+  border-color: #245c4a;
+}
+
+:root[data-theme="dark"] .btn-primary:hover:not(:disabled),
+:root[data-theme="dark"] .ai-fab:hover,
+:root[data-theme="dark"] .cm-ask-ai button:hover {
+  background: #1e4d3e;
+  color: #f7fbf8;
+  filter: none;
+}
