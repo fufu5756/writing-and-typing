@@ -1,0 +1,229 @@
+/* 横线本（计划书 §6.2、§10）：纸白 #FFFDF7，横线浅蓝灰 #B8CCE0，左边红线 #E8A0A0 */
+
+:root {
+  --paper-white: #fffdf7;
+  --paper-rule: #b8cce0;
+  --paper-margin-line: #e8a0a0;
+  --paper-margin-x: 72px;
+  --paper-text-left: 92px;
+  --paper-text-right: 2rem;
+  --paper-ink: #2c3a4a;
+}
+
+.free-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: calc(100vh - 9.5rem);
+  min-height: 420px;
+}
+
+.free-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.free-pager,
+.free-options,
+.free-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.free-page-number {
+  min-width: 6.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.free-option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.free-option select {
+  font: inherit;
+  color: var(--color-text);
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+}
+
+.free-size {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.free-size-btn {
+  border: 0;
+  background: var(--color-card);
+  color: var(--color-text);
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.free-size-btn + .free-size-btn {
+  border-left: 1px solid var(--color-border);
+}
+
+.free-size-btn.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.free-status {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  min-width: 7em;
+  text-align: right;
+}
+
+.free-status.is-error {
+  color: var(--color-danger, #d64545);
+}
+
+.free-deleted,
+.free-undo {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.free-deleted ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.free-deleted li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0;
+}
+
+.free-deleted-preview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.free-undo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.free-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* 纸张：超过一页时在这里滚动 */
+.ruled-paper {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--paper-white);
+  border: 1px solid #ebe4d3;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: ruled-page-in 200ms ease-out;
+}
+
+@keyframes ruled-page-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * 横线和红线画在随内容变高的这一层上，纸张滚动时一起移动。
+ * 横线：每块高一个行高，线在块的最底部；--rule-offset 由实测的基线算出（logic/ruledPaper.ts）。
+ * 输入框和隐藏副本叠在同一格里，副本撑开高度，两者排版完全一致。
+ */
+.ruled-grow {
+  display: grid;
+  min-height: 100%;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent var(--paper-margin-x),
+      var(--paper-margin-line) var(--paper-margin-x),
+      var(--paper-margin-line) calc(var(--paper-margin-x) + 2px),
+      transparent calc(var(--paper-margin-x) + 2px)
+    ),
+    linear-gradient(to bottom, transparent calc(100% - 1px), var(--paper-rule) calc(100% - 1px));
+  background-size:
+    100% 100%,
+    100% var(--paper-line);
+  background-position:
+    0 0,
+    0 var(--rule-offset);
+  background-repeat: no-repeat, repeat-y;
+}
+
+.ruled-grow::after {
+  content: attr(data-value) " ";
+  visibility: hidden;
+}
+
+.ruled-grow > .ruled-input,
+.ruled-grow::after {
+  grid-area: 1 / 1 / 2 / 2;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  padding: var(--paper-pad-top) var(--paper-text-right) var(--paper-pad-bottom)
+    var(--paper-text-left);
+  font-family: var(--paper-font);
+  font-size: var(--paper-font-size);
+  line-height: var(--paper-line);
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+.ruled-input {
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--paper-ink);
+  caret-color: var(--color-primary);
+  outline: none;
+}
+
+.ruled-paper:focus-within {
+  border-color: #d9cfb6;
+}
+
+.ruled-paper-loading {
+  background: var(--paper-white);
+}

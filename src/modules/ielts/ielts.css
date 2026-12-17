@@ -1,0 +1,768 @@
+/* 雅思作文区（计划书 §7、§10） */
+
+.ielts-home {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .ielts-home {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ielts-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.15rem;
+}
+
+.ielts-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.ielts-new-essay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ielts-new-essay textarea,
+.ielts-topic textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  resize: vertical;
+  background: #fff;
+}
+
+.ielts-task-choice {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ielts-task-choice label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.ielts-task-choice label .muted {
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+.ielts-task-choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ielts-task-choice label:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ielts-task-active {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary);
+}
+
+.ielts-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ielts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ielts-table th,
+.ielts-table td {
+  text-align: left;
+  padding: 0.5rem 0.45rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ielts-table td:first-child {
+  white-space: normal;
+  width: 100%;
+}
+
+.ielts-table th {
+  color: var(--color-muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.ielts-table-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.ielts-essay-link {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ielts-essay-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.ielts-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.ielts-badge-busy {
+  background: #fff3d6;
+  color: #8a5a00;
+  animation: ielts-pulse 1.4s ease-in-out infinite;
+}
+
+.ielts-badge-muted {
+  background: #f1efe8;
+  color: var(--color-muted);
+}
+
+@keyframes ielts-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.ielts-word-ok {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.ielts-deleted {
+  margin-top: 1rem;
+}
+
+.ielts-deleted ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ielts-deleted li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: #f6f4ee;
+  font-size: 0.88rem;
+}
+
+.ielts-deleted li > span:first-child {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.ielts-field-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+/* ───────────── 编辑器 ───────────── */
+
+.ielts-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.ielts-word-goal {
+  font-weight: 600;
+  color: #b4690e;
+}
+
+.ielts-word-goal-ok {
+  color: var(--color-success);
+}
+
+.ielts-word-goal .muted {
+  font-weight: 400;
+  margin-left: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.ielts-font-size {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.ielts-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+}
+
+.ielts-timer-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.ielts-timer-up {
+  background: #f8e8e8;
+}
+
+.ielts-timer-up .ielts-timer-value {
+  color: var(--color-error);
+}
+
+.ielts-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.ielts-topic textarea {
+  color: var(--color-text);
+  font-family: "Charter", "Georgia", "Cambria", "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  background: #fbfaf6;
+}
+
+.ielts-body {
+  display: block;
+  width: 100%;
+  min-height: 52vh;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  background: #fff;
+  color: var(--color-text);
+  font-family: "Charter", "Georgia", "Cambria", "Times New Roman", serif;
+  line-height: 1.75;
+  resize: vertical;
+  box-shadow: var(--shadow);
+}
+
+.ielts-body:focus,
+.ielts-topic textarea:focus {
+  outline: 2px solid var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.ielts-save-status {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.ielts-save-error {
+  color: var(--color-error);
+}
+
+/* ───────────── 水平档案 ───────────── */
+
+.ielts-profile-backdrop {
+  z-index: 900;
+}
+
+.dialog.ielts-profile-dialog {
+  width: min(820px, 94vw);
+  height: min(680px, 88vh);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ielts-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ielts-profile-header .dialog-title {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.ielts-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.ielts-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-muted);
+  font: inherit;
+  white-space: nowrap;
+}
+
+.ielts-tab-active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.ielts-profile-body {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.ielts-profile-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.ielts-profile-intro {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.ielts-target-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.ielts-target-field input {
+  width: 5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.3rem 0.5rem;
+}
+
+.ielts-profile-editor {
+  flex: 1;
+  min-height: 240px;
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.ielts-user-lines {
+  font-size: 0.85rem;
+}
+
+.ielts-user-lines ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.ielts-history {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: 1rem;
+  height: 100%;
+}
+
+.ielts-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: auto;
+}
+
+.ielts-history-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  background: var(--color-card);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.ielts-history-item-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.ielts-history-summary {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+}
+
+.ielts-history-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ielts-history-content {
+  margin: 0;
+  flex: 1;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  background: #f8f7f2;
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+}
+
+/* ───────────── 水平页面 ───────────── */
+
+.ielts-level-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.ielts-trends {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ielts-trend {
+  margin: 0;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.85rem 1rem;
+}
+
+.ielts-trend figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.ielts-trend svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ielts-trend-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.ielts-trend-axis {
+  fill: var(--color-muted);
+  font-size: 11px;
+}
+
+.ielts-trend-line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.ielts-trend-dot {
+  fill: #fff;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.ielts-trend-dot-deleted {
+  stroke: var(--color-muted);
+  stroke-dasharray: 2 2;
+}
+
+.ielts-trend-target {
+  stroke: #b7792f;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.ielts-trend-target-label {
+  fill: #b7792f;
+  font-size: 11px;
+}
+
+.ielts-trend-value {
+  fill: var(--color-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* §7.3 修改前后对比 */
+.dialog.essay-compare-dialog {
+  width: min(1100px, 94vw);
+  max-width: none;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.essay-compare-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.essay-compare-header .dialog-title {
+  margin: 0;
+}
+
+.essay-compare-header .btn {
+  margin-left: auto;
+}
+
+.essay-compare-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.6rem 1rem;
+  margin-top: 0.75rem;
+  min-height: 0;
+  flex: 1;
+}
+
+.essay-compare-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.essay-compare-pick select {
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.essay-diff-text {
+  overflow-y: auto;
+  min-height: 12rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  font-family: "Charter", "Georgia", "Cambria", "Times New Roman", serif;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.essay-diff-text del,
+.essay-compare-legend del {
+  background: #fbe3e1;
+  color: #a1302a;
+  text-decoration: line-through;
+}
+
+.essay-diff-text ins,
+.essay-compare-legend ins {
+  background: #dff1e4;
+  color: #1f6b3a;
+  text-decoration: none;
+}
+
+.essay-compare-legend {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+}
+
+.ielts-rewrite-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.ielts-original {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #f7f5ef;
+  padding: 0.7rem 0.9rem;
+  min-height: 52vh;
+  overflow: auto;
+}
+
+.ielts-original h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.ielts-original pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: "Charter", "Georgia", "Cambria", "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+@media (max-width: 1100px) {
+  .ielts-rewrite-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 阶段 10：个人短语本 */
+.ielts-writing-with-phrases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: 1rem;
+  align-items: start;
+}
+
+.phrase-book-panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  max-height: calc(100vh - 8rem);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0.5rem;
+}
+
+.phrase-book-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.phrase-book-panel-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.phrase-book-panel-body {
+  overflow: auto;
+  padding: 0.7rem 0.8rem 1rem;
+}
+
+.phrase-book-list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.phrase-book-item {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  padding: 0.7rem 0.8rem;
+}
+
+.phrase-book-item p {
+  margin: 0.35rem 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+
+.phrase-book-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.phrase-book-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.phrase-book-edit .field {
+  margin-bottom: 0.55rem;
+}
+
+@media (max-width: 900px) {
+  .ielts-writing-with-phrases {
+    grid-template-columns: 1fr;
+  }
+}
